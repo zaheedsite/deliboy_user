@@ -4,10 +4,11 @@ import '../../../core/core.dart';
 import '../models/product_model.dart';
 import '../widgets/history_product_card.dart';
 import 'order_status.dart';
+import '../models/order_view_model.dart';
 
 class HistoryDetailPage extends StatelessWidget {
-  final List<ProductModel> histories;
-  const HistoryDetailPage({super.key, required this.histories});
+  final OrderView order;
+  const HistoryDetailPage({super.key, required this.order});
 
   @override
   Widget build(BuildContext context) {
@@ -42,10 +43,9 @@ class HistoryDetailPage extends StatelessWidget {
           ListView.separated(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: histories.length,
+            itemCount: order.products.length,
             separatorBuilder: (context, index) => const Divider(height: 36.0),
-            itemBuilder:
-                (context, index) => HistoryProductCard(item: histories[index]),
+            itemBuilder: (context, index) => HistoryProductCard(item: order.products[index]),
           ),
           const SpaceHeight(18.0),
           const Divider(),
@@ -55,11 +55,11 @@ class HistoryDetailPage extends StatelessWidget {
             style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.w700),
           ),
           const SpaceHeight(20.0),
-          const Row(
+          Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('No Pesanan', style: TextStyle(color: AppColors.gray3)),
-              Text('ABC-123-DE', style: TextStyle(fontWeight: FontWeight.w500)),
+              const Text('No Pesanan', style: TextStyle(color: AppColors.gray3)),
+              Text(order.orderNumber, style: const TextStyle(fontWeight: FontWeight.w500)),
             ],
           ),
           const SpaceHeight(20.0),
@@ -71,17 +71,17 @@ class HistoryDetailPage extends StatelessWidget {
                 style: TextStyle(color: AppColors.gray3),
               ),
               Text(
-                DateTime.now().toFormattedDateTime(),
+                order.createdAt.toFormattedDateTime(),
                 style: const TextStyle(fontWeight: FontWeight.w500),
               ),
             ],
           ),
           const SpaceHeight(20.0),
-          const Row(
+          Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Atas Nama', style: TextStyle(color: AppColors.gray3)),
-              Text('Azzahid', style: TextStyle(fontWeight: FontWeight.w500)),
+              const Text('Atas Nama', style: TextStyle(color: AppColors.gray3)),
+              Text(order.customerName ?? '-', style: const TextStyle(fontWeight: FontWeight.w500)),
             ],
           ),
           const SpaceHeight(40.0),
@@ -95,7 +95,7 @@ class HistoryDetailPage extends StatelessWidget {
             children: [
               const Text('Harga', style: TextStyle(color: AppColors.gray3)),
               Text(
-                40000.currencyFormatRp,
+                order.price.currencyFormatRp,
                 style: const TextStyle(color: AppColors.gray3),
               ),
             ],
@@ -109,7 +109,7 @@ class HistoryDetailPage extends StatelessWidget {
                 style: TextStyle(color: AppColors.gray3),
               ),
               Text(
-                0.currencyFormatRp,
+                order.shippingCost.currencyFormatRp,
                 style: const TextStyle(color: AppColors.gray3),
               ),
             ],
@@ -125,7 +125,7 @@ class HistoryDetailPage extends StatelessWidget {
                 style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.w700),
               ),
               Text(
-                50000.currencyFormatRp,
+                order.totalBill.currencyFormatRp,
                 style: const TextStyle(
                   fontSize: 16.0,
                   fontWeight: FontWeight.w700,

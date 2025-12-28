@@ -6,6 +6,7 @@ import '../../core/constants/variables.dart';
 import 'auth_local_datasource.dart';
 import '../models/request/order_request_model.dart';
 import '../models/response/order_response_model.dart';
+import '../models/response/order_history_response_model.dart';
 
 class OrderRemoteDatasource {
   Future<Either<String, OrderResponseModel>> order(OrderRequestModel data) async {
@@ -35,6 +36,27 @@ class OrderRemoteDatasource {
       }
     } catch (e) {
       return Left(e.toString());
+    }
+  }
+
+  Future<Either<String, OrderHistoryResponseModel>> getOrderHistory() async {
+    final authData = await AuthLocalDatasource().getAuthData();
+    final Map<String, String> headers = {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      'Authorization': 'Bearer ${authData.data!.token}',
+    };
+
+    final url = Uri.parse('${Variables.baseUrl}/api/order/user');
+    final response = await http.get(
+      url,
+      headers: headers,
+    );
+
+    if (response.statusCode == 200) {
+      return Right(OrderHistoryResponseModel.fromJson(response.body));
+    } else {
+      return Left(response.body);
     }
   }
 }

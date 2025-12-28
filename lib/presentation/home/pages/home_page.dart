@@ -30,7 +30,7 @@ class _HomePageState extends State<HomePage> {
     context.read<GetUserBloc>().add(const GetUserEvent.getUser());
 
     searchController.addListener(() {
-      setState(() {}); // Trigger UI rebuild saat ketikan berubah
+      setState(() {}); 
     });
   }
 

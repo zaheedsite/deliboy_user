@@ -21,9 +21,7 @@ class OrderSummary extends StatelessWidget {
         children: [
           const Text(
             'Rincian Pesanan',
-            style: TextStyle(
-              fontWeight: FontWeight.w600,
-            ),
+            style: TextStyle(fontWeight: FontWeight.w600),
           ),
           const SpaceHeight(16.0),
           Row(
@@ -95,9 +93,7 @@ class OrderSummary extends StatelessWidget {
             children: [
               const Text(
                 'Total Belanja',
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                ),
+                style: TextStyle(fontWeight: FontWeight.w600),
               ),
               BlocBuilder<CheckoutBloc, CheckoutState>(
                 builder: (context, state) {
@@ -110,9 +106,7 @@ class OrderSummary extends StatelessWidget {
                   );
                   return Text(
                     total.currencyFormatRp,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: const TextStyle(fontWeight: FontWeight.w600),
                   );
                 },
               ),

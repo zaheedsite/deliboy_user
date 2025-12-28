@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../../../core/core.dart';
 import '../models/product_model.dart';
+import '../models/order_view_model.dart';
 import '../pages/history_detail_page.dart';
 import 'history_product_card.dart';
 
 class HistoryCard extends StatelessWidget {
-  final List<ProductModel> histories;
-  const HistoryCard({super.key, required this.histories});
+  final OrderView order;
+  const HistoryCard({super.key, required this.order});
 
   @override
   Widget build(BuildContext context) {
@@ -26,13 +27,13 @@ class HistoryCard extends StatelessWidget {
           ListView.separated(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: histories.length,
+            itemCount: order.products.length,
             separatorBuilder: (context, index) => const SpaceHeight(18.0),
             itemBuilder: (context, index) {
               return Column(
                 children: [
-                  HistoryProductCard(item: histories[index]),
-                  if (index == histories.length - 1) ...[
+                  HistoryProductCard(item: order.products[index]),
+                  if (index == order.products.length - 1) ...[
                     const SpaceHeight(18.0),
                     const DottedDivider(
                       color: AppColors.stroke,
@@ -49,7 +50,7 @@ class HistoryCard extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          histories[index].createdAt.toFormattedDateTime(),
+                          order.createdAt.toFormattedDateTime(),
                           style: const TextStyle(
                             fontWeight: FontWeight.w500,
                           ),
@@ -63,7 +64,7 @@ class HistoryCard extends StatelessWidget {
           ),
           Button.outlined(
             onPressed: () => context.push(HistoryDetailPage(
-              histories: histories,
+              order: order,
             )),
             label: 'Detail',
             borderRadius: 32.0,
